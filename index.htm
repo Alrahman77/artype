@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Typing Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-y: auto; /* سمحنا بالسكول عشان لو الشاشة صغيرة والتحكم ظهر تحت */
+        }
+        #game-container {
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        canvas {
+            background: #162447;
+            display: block;
+        }
+        #ui-layer {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .score { color: #00ffc8; }
+        .lives { color: #e94560; }
+
+        /* منطقة تحميل الكلمات الجديدة */
+        #word-loader-container {
+            width: 100%;
+            max-width: 800px;
+            background: #222831;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+        h3 { margin-top: 0; color: #00ffc8; font-size: 18px;}
+        textarea {
+            width: 100%;
+            height: 60px;
+            background: #393e46;
+            border: 1px solid #4f5b66;
+            border-radius: 5px;
+            color: #fff;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+        }
+        textarea:focus { outline: 1px solid #00ffc8; }
+        button {
+            background: #00ffc8;
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover { background: #00b38c; }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="ui-layer">
+            <div class="score">النقاط: <span id="score-val">0</span></div>
+            <div class="lives">القلوب: <span id="lives-val">♥♥♥</span></div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="word-loader-container">
+        <h3>🎯 تدريب مخصص: أدخل كلماتك الخاصة هنا (افصل بينها بمسافة أو فاصلة):</h3>
+        <textarea id="custom-words-input" placeholder="مثال: تفاح موز برتقال بطيخ أو انسخ نصاً كاملاً هنا..."></textarea>
+        <button id="load-words-btn">تحميل الكلمات وبدء اللعبة</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
